@@ -281,15 +281,11 @@ class NotallyConverter:
         
         # Build YAML front matter
         front_matter = {
-            'id': note_id,
-            'title': title,
             'created': self.parse_timestamp(timestamp),
         }
         
         if labels:
             front_matter['labels'] = labels
-        if folder:
-            front_matter['folder'] = folder
         if pinned:
             front_matter['pinned'] = pinned
         if note_type:
