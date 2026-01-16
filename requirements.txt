@@ -1,0 +1,8 @@
+# No external dependencies required
+# Uses only Python standard library:
+# - sqlite3
+# - json
+# - re
+# - argparse
+# - datetime
+# - pathlib
