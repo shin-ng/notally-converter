@@ -174,7 +174,7 @@ class NotallyConverter:
         columns = [row[1] for row in cursor.fetchall()]
         
         # Build SELECT query
-        select_cols = ['ID', 'title', 'timestamp', 'labels', 'folder', 'pinned', 'body', 'spans', 'items', 'type']
+        select_cols = ['id', 'title', 'timestamp', 'labels', 'folder', 'pinned', 'body', 'spans', 'items', 'type']
         available_cols = [col for col in select_cols if col in columns]
         
         query = f"SELECT {', '.join(available_cols)} FROM BaseNote"
@@ -227,7 +227,7 @@ class NotallyConverter:
             columns = [row[1] for row in cursor.fetchall()]
             
             # Build SELECT query
-            select_cols = ['ID', 'title', 'timestamp', 'labels', 'folder', 'pinned', 'body', 'spans', 'items', 'type']
+            select_cols = ['id', 'title', 'timestamp', 'labels', 'folder', 'pinned', 'body', 'spans', 'items', 'type']
             available_cols = [col for col in select_cols if col in columns]
             
             query = f"SELECT {', '.join(available_cols)} FROM BaseNote"
@@ -271,7 +271,7 @@ class NotallyConverter:
     def note_to_markdown(self, note: Dict[str, Any]) -> str:
         """Convert a note dictionary to Markdown format."""
         # Extract metadata
-        note_id = note.get('ID', 'unknown')
+        note_id = note.get('id', 'unknown')
         title = note.get('title') or 'Untitled Note'
         timestamp = note.get('timestamp')
         labels = self.parse_labels(note.get('labels'))
@@ -349,7 +349,7 @@ class NotallyConverter:
             try:
                 # Generate filename
                 title = note.get('title') or 'Untitled Note'
-                note_id = note.get('ID', 'unknown')
+                note_id = note.get('id', 'unknown')
                 safe_title = self.sanitize_filename(title)
                 filename = f"{safe_title}_{note_id}.md"
                 filepath = self.output_dir / filename
@@ -365,7 +365,7 @@ class NotallyConverter:
                 print(f"Exported: {filename}")
                 
             except Exception as e:
-                print(f"Error exporting note {note.get('ID', 'unknown')}: {e}", file=sys.stderr)
+                print(f"Error exporting note {note.get('id', 'unknown')}: {e}", file=sys.stderr)
         
         print(f"\nSuccessfully exported {exported_count} note(s) to {self.output_dir}")
         return 0
