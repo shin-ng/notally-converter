@@ -346,8 +346,14 @@ class NotallyConverter:
                 # Generate filename
                 title = note.get('title') or 'Untitled Note'
                 note_id = note.get('id', 'unknown')
+                folder = note.get('folder', '')
                 safe_title = self.sanitize_filename(title)
-                filename = f"{safe_title}_{note_id}.md"
+                
+                # Add "DELETED" prefix if folder is "DELETED"
+                if folder == 'DELETED':
+                    filename = f"DELETED_{safe_title}_{note_id}.md"
+                else:
+                    filename = f"{safe_title}_{note_id}.md"
                 filepath = self.output_dir / filename
                 
                 # Convert to Markdown
