@@ -117,7 +117,7 @@ class NotallyConverter:
         Convert checklist items to Markdown format.
         
         Items are typically stored as JSON with format:
-        [{"text": str, "checked": bool}, ...]
+        [{"text": str, "checked": bool}, ...] or [{"body": str, "checked": bool}, ...]
         """
         if not items_json:
             return ""
@@ -129,7 +129,8 @@ class NotallyConverter:
             
             md_items = []
             for item in items:
-                text = item.get('text', '')
+                # Support both 'text' (checklists) and 'body' (LIST notes) fields
+                text = item.get('text') or item.get('body', '')
                 checked = item.get('checked', False)
                 if checked:
                     md_items.append(f"- [x] {text}")
